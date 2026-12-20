@@ -71,7 +71,8 @@ test("exposes the profile, publication links and crawler entry points", async ()
   const visiblePage = publicationPage.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   const list = visiblePage.match(/<section[^>]+id="publications"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(list);
-  assert.ok((list.match(/<h3[^>]*>/g) ?? []).length >= 10);
+  assert.equal((list.match(/<h3[^>]*>/g) ?? []).length, 9);
+  assert.doesNotMatch(list, /“流量逻辑”如何影响内容生产/);
   assert.doesNotMatch(list, /<h3[^>]*>\s*<a\b/);
   const robots = await readFile(new URL("robots.txt", outputRoot), "utf8");
   assert.match(robots, /User-agent: \*\s+Allow: \/\s/);

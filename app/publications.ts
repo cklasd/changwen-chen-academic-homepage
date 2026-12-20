@@ -127,11 +127,4 @@ export const publications = [
     venue: "Chinese Journal of Communication, 16(4), 376–394",
     href: "https://doi.org/10.1080/17544750.2023.2208243",
   },
-  {
-    year: "2019",
-    authors: "陈昶文",
-    title: "“流量逻辑”如何影响内容生产？基于微信公众号的实证考察",
-    href: "https://www.cssn.cn/xwcbx/__deleted_2022.12.31_13.46.18__xwcbx_xkqy/202208/t20220802_5440190.shtml",
-    venue: "《新闻春秋》第5期，4–20",
-  },
 ] as const;
