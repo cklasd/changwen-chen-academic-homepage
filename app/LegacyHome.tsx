@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { sitePath } from "./site-paths";
+import { scholarUrl } from "./publications";
+export { publications } from "./publications";
 
 type Locale = "zh" | "en";
-
-export const scholarUrl = "https://scholar.google.com/citations?hl=en&user=TZzbU8oAAAAJ&view_op=list_works&sortby=pubdate";
 
 const copy = {
   zh: {
@@ -16,7 +16,6 @@ const copy = {
     publicWriting: "媒体文章",
     podcastTalks: "播客与对谈",
     profileLabel: "个人研究自述",
-    workLabel: "近期成果",
     showMore: "展开全文",
     showLess: "收起全文",
   },
@@ -28,7 +27,6 @@ const copy = {
     publicWriting: "Public Writing",
     podcastTalks: "Podcast & Talks",
     profileLabel: "Research Statement",
-    workLabel: "Recent Publications",
     showMore: "Show more",
     showLess: "Show less",
   },
@@ -83,76 +81,6 @@ export const researchAreas = [
   { zh: "新闻传播史论", en: "History and Theory of Journalism and Communication" },
   { zh: "批判文化研究", en: "Critical Cultural Studies" },
   { zh: "媒介技术的文化政治", en: "Cultural Politics of Media Technologies" },
-] as const;
-
-export const publications = [
-  {
-    year: "2026",
-    authors: "Changwen Chen",
-    title: "Learning in (Re)Production: Spare-time Learning and the Reproduction of Gendered Labor in Socialist China",
-    venue: "Critical Asian Studies, Online First, 1–26",
-    href: "https://doi.org/10.1080/14672715.2026.2642704",
-  },
-  {
-    year: "2026",
-    authors: "陈昶文",
-    title: "作为“公共知识”的新闻：马克思主义新闻观视野下新闻生产的群众路线",
-    venue: "《传媒》第3期，81–83",
-  },
-  {
-    year: "2025",
-    authors: "陈昶文",
-    title: "走向信息社会：现代性焦虑与“中华学习机”的媒介考古",
-    venue: "《国际新闻界》47(12)，149–169",
-    href: "https://doi.org/10.13495/j.cnki.cjjc.2025.12.007",
-  },
-  {
-    year: "2025",
-    authors: "Yifan Wang & Changwen Chen",
-    title: "Parasitic Activism: Grassroots Electronics Repair in and against Big Tech",
-    venue: "New Media & Society, Online First, 1–21",
-    href: "https://doi.org/10.1177/14614448251403488",
-  },
-  {
-    year: "2025",
-    authors: "陈昶文、曹钺",
-    title: "生成式人工智能对都市文职白领的技能重构",
-    venue: "《中国青年社会科学》44(3)，56–68",
-    href: "https://doi.org/10.16034/j.cnki.10-1318/c.2025.03.006",
-  },
-  {
-    year: "2024",
-    authors: "陈昶文",
-    title: "群众业余学习：全球南方的发展传播学及其替代性范式",
-    venue: "《清华大学学报（哲学社会科学版）》39(2)，175–184",
-  },
-  {
-    year: "2024",
-    authors: "Changwen Chen & Renyi Hong",
-    title: "Business of Involution: Self-Study Rooms and Work Culture in China",
-    venue: "Journal of Cultural Economy, 17(3), 396–412",
-    href: "https://doi.org/10.1080/17530350.2023.2246988",
-  },
-  {
-    year: "2023",
-    authors: "Changwen Chen, Ziyi Wang & Joel Gn",
-    title: "Serve the Traffic: The Logic of Traffic and Its Politics on WeChat Platform",
-    venue: "Social Media + Society, 9(3), 1–11",
-    href: "https://doi.org/10.1177/20563051231193025",
-  },
-  {
-    year: "2023",
-    authors: "Changwen Chen",
-    title: "Revisiting Dallas Smythe’s ‘Cultural Screening’: Maoist Class Politics and the Technology Revolution in Socialist China",
-    venue: "Chinese Journal of Communication, 16(4), 376–394",
-    href: "https://doi.org/10.1080/17544750.2023.2208243",
-  },
-  {
-    year: "2019",
-    authors: "陈昶文",
-    title: "“流量逻辑”如何影响内容生产？基于微信公众号的实证考察",
-    venue: "《新闻春秋》第5期，4–20",
-  },
 ] as const;
 
 export const publicWriting = [
@@ -233,7 +161,7 @@ function StatementBlock({ label, paragraphs, locale }: { label: string; paragrap
   );
 }
 
-export default function Home() {
+export default function Home({ children }: { children?: React.ReactNode }) {
   const [locale, setLocale] = useState<Locale>("zh");
   const t = copy[locale];
   const alternateLocale = locale === "zh" ? "en" : "zh-CN";
@@ -247,9 +175,9 @@ export default function Home() {
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
-                  href={item.href}
-                  target={"external" in item && item.external ? "_blank" : undefined}
-                  rel={"external" in item && item.external ? "noreferrer" : undefined}
+                  href={item.id === "work" && children ? "#publications" : item.href}
+                  target={"external" in item && !children ? "_blank" : undefined}
+                  rel={"external" in item && !children ? "noreferrer" : undefined}
                 >
                   {item[locale]}
                   <span lang={locale === "zh" ? "en" : "zh-CN"}>{locale === "zh" ? item.en : item.zh}</span>
@@ -295,6 +223,12 @@ export default function Home() {
           </div>
         </section>
 
+        {children && (
+          <section className="editorial-section research-section" id="publications" aria-labelledby="publications-title">
+            <SectionTitle number="02 / PUBLICATIONS" id="publications-title" primary={t.work} secondary={locale === "zh" ? "Publications" : "研究成果"} />
+            <div className="section-body">{children}</div>
+          </section>
+        )}
       </main>
 
       <footer><span>© {new Date().getFullYear()} 陈昶文 / Changwen Chen</span><span>清华大学新闻与传播学院 · School of Journalism and Communication, Tsinghua University</span></footer>

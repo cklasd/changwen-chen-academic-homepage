@@ -180,11 +180,9 @@ export default function PosterStudyHome() {
                   <div>
                     <p>{publication.authors}</p>
                     <h3>
-                      {"href" in publication ? (
-                        <a href={publication.href} target="_blank" rel="noreferrer">
-                          {publication.title}<span aria-hidden="true">↗</span>
-                        </a>
-                      ) : publication.title}
+                      <a href={publication.href} target="_blank" rel="noreferrer">
+                        {publication.title}<span aria-hidden="true">↗</span>
+                      </a>
                     </h3>
                     <small>{publication.venue}</small>
                   </div>

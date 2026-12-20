@@ -1,0 +1,214 @@
+/* Paper pages have a single-row masthead even on narrow screens. */
+html:has(.paper-page) {
+  scroll-padding-top: 62px;
+}
+
+.paper-page {
+  max-width: 66rem;
+  overflow-wrap: anywhere;
+}
+
+.paper-page .masthead {
+  grid-template-columns: 1fr auto auto;
+  min-height: 62px;
+  padding-block: 0;
+}
+
+.paper-page article {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+
+.paper-page a:not(.mark, .language-switch a) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+}
+
+.paper-page a:hover {
+  color: var(--ink);
+}
+
+.paper-page .paper-return {
+  font-size: 0.9rem;
+}
+
+/* Both readings are static. A fragment selects the language even without JS. */
+.paper-page :is(#chinese, #english, #bibtex-en) {
+  display: block;
+  height: 0;
+}
+
+.paper-page .language-switch a {
+  min-width: 40px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  font: 500 0.8125rem/1 var(--sans);
+  color: var(--muted);
+  text-align: center;
+  text-decoration: none;
+}
+
+@supports selector(:has(:target)) {
+  .paper-page:not(:has(:is(#english, #bibtex-en):target)) {
+    --paper-en: none;
+    --paper-zh: initial;
+  }
+
+  .paper-page:has(:is(#english, #bibtex-en):target) {
+    --paper-en: initial;
+    --paper-zh: none;
+  }
+
+  .paper-page :is(.paper-return, h1, .paper-sources, .paper-sources > span) > [lang="en"],
+  .paper-page #english-text {
+    display: var(--paper-en, revert);
+  }
+
+  .paper-page :is(.paper-return, h1, .paper-sources, .paper-sources > span) > [lang="zh-CN"],
+  .paper-page #chinese-text {
+    display: var(--paper-zh, revert);
+  }
+
+  .paper-page:not(:has(:is(#english, #bibtex-en):target)) .language-switch [href="#chinese"],
+  .paper-page:has(:is(#english, #bibtex-en):target) .language-switch [href="#english"] {
+    color: var(--paper);
+    background: var(--accent);
+  }
+}
+
+.paper-heading {
+  padding-block: clamp(1.1rem, 2.6vw, 2rem) 0.85rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.paper-journal {
+  margin-bottom: 0.55rem;
+  font: 1rem/1.35 Georgia, serif;
+  color: var(--accent);
+}
+
+.paper-journal span {
+  white-space: nowrap;
+}
+
+.paper-heading h1 {
+  font: 600 clamp(1.6rem, 3.3vw, 2.3rem)/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.paper-heading h1 span {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.paper-heading h1 span:lang(zh-CN) {
+  font: 600 clamp(1.45rem, 3vw, 2rem)/1.28 var(--serif);
+}
+
+.paper-byline, .paper-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.paper-byline {
+  margin-top: 0.65rem;
+  font: 1.0625rem/1.35 Georgia, serif;
+}
+
+.paper-byline a {
+  font: 500 0.8rem/1.5 var(--sans);
+}
+
+.paper-sources {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.paper-text {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--rule);
+  font: 1.125rem/1.4 Georgia, "Times New Roman", var(--serif);
+}
+
+.paper-text:lang(zh-CN) {
+  font-family: var(--serif);
+  line-height: 1.48;
+}
+
+.paper-text h2 {
+  font-family: inherit;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  line-height: 1.25;
+  color: var(--accent);
+}
+
+.paper-text :is(h3, h4) {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.paper-text h4 {
+  font-size: 1.125rem;
+}
+
+.paper-text :is(p + p, li + li, ul, ol) {
+  margin-top: 0.3rem;
+}
+
+.paper-text :is(ul, ol) {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.paper-text ol {
+  list-style: decimal;
+}
+
+.paper-text li::marker {
+  color: var(--accent);
+}
+
+.paper-text blockquote {
+  margin-top: 0.5rem;
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.paper-text pre {
+  margin-top: 0.65rem;
+  padding: 0.8rem 1rem;
+  background: color-mix(in srgb, var(--paper-deep) 65%, transparent);
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.paper-text hr {
+  margin-block: 0.9rem 0.5rem;
+  color: var(--rule);
+}
+
+.paper-text hr ~ ul {
+  font-size: 1rem;
+}
+
+@media (max-width: 680px) {
+  .paper-page .masthead { gap: 0.5rem; }
+  .paper-journal { font-size: 0.9rem; }
+  .paper-text { font-size: 1.0625rem; }
+}
+
+@media (max-width: 360px) {
+  .paper-page .masthead .paper-return { display: none; }
+  .paper-page .masthead { grid-template-columns: 1fr auto; }
+}

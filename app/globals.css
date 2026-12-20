@@ -1249,6 +1249,44 @@ h2 span {
   margin-top: 28px;
 }
 
+.research-section .publication-copy p,
+.research-section .publication-year {
+  font-size: 0.875rem;
+  letter-spacing: 0.025em;
+}
+
+.research-section .publication-copy h3[lang="en"] {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.research-section .publication-copy h3 a:hover,
+.publication-link {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
+}
+
+.publication-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.publication-link:hover {
+  color: var(--ink);
+}
+
+[data-locale="zh"] .publication-link[lang="en"],
+[data-locale="en"] .publication-link[lang="zh-CN"] {
+  display: none;
+}
+
+.research-section .section-body > .publication-link {
+  margin-top: 1rem;
+}
+
 .teaching-content {
   min-width: 0;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { podcastTalks, publicWriting, scholarUrl } from "./LegacyHome";
+import { podcastTalks, publicWriting } from "./LegacyHome";
 import { sitePath } from "./site-paths";
 
 type Locale = "zh" | "en";
@@ -27,7 +27,7 @@ const copy = {
 
 const navItems = [
   { id: "about", zh: "简介", en: "About", href: sitePath("/#about") },
-  { id: "work", zh: "研究成果", en: "Publications", href: scholarUrl, external: true },
+  { id: "work", zh: "研究成果", en: "Publications", href: sitePath("/#publications") },
   { id: "media", zh: "公共媒体", en: "Public Work", href: sitePath("/media/") },
 ] as const;
 
@@ -36,7 +36,7 @@ function SectionTitle({ locale }: { locale: Locale }) {
 
   return (
     <div className="section-heading">
-      <p className="section-number">02 / PUBLIC WORK</p>
+      <p className="section-number">03 / PUBLIC WORK</p>
       <h2 id="media-title">
         {t.publicMedia}
         <span lang={locale === "zh" ? "en" : "zh-CN"}>{locale === "zh" ? "Public Work" : "公共媒体"}</span>
@@ -59,8 +59,6 @@ export default function PublicMediaPage() {
               <li key={item.id}>
                 <a
                   href={item.href}
-                  target={"external" in item && item.external ? "_blank" : undefined}
-                  rel={"external" in item && item.external ? "noreferrer" : undefined}
                   aria-current={item.id === "media" ? "page" : undefined}
                 >
                   {item[locale]}
