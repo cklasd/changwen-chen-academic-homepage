@@ -71,7 +71,8 @@ test("exposes the profile, publication links and crawler entry points", async ()
   const visiblePage = publicationPage.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
   const list = visiblePage.match(/<section[^>]+id="publications"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(list);
-  assert.ok((list.match(/<h3[^>]*><a href=/g) ?? []).length >= 10);
+  assert.ok((list.match(/<h3[^>]*>/g) ?? []).length >= 10);
+  assert.doesNotMatch(list, /<h3[^>]*>\s*<a\b/);
   const robots = await readFile(new URL("robots.txt", outputRoot), "utf8");
   assert.match(robots, /User-agent: \*\s+Allow: \/\s/);
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
@@ -82,7 +83,6 @@ test("exposes the profile, publication links and crawler entry points", async ()
   for (const paper of papers) {
     assert.ok(list.includes(`href="${basePath}/papers/${paper.slug}"`));
     assert.ok(list.includes(`href="${basePath}/papers/${paper.slug}#english"`));
-    assert.ok(list.includes(`href="https://doi.org/${paper.doi}"`));
   }
 });
 

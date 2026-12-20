@@ -1287,6 +1287,44 @@ h2 span {
   margin-top: 1rem;
 }
 
+/* A quiet bibliography rather than a series of individual cards. */
+.research-section .publication-list li {
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.42rem 0;
+  border-bottom: 0;
+}
+
+.research-section .publication-year {
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.research-section .publication-copy {
+  font: 1rem/1.55 Georgia, "Times New Roman", var(--serif);
+}
+
+.research-section .publication-copy h3,
+.research-section .publication-copy > span {
+  display: inline;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.research-section .publication-copy .publication-venue {
+  color: var(--muted);
+}
+
+.research-section .publication-copy .publication-link {
+  margin: 0 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .teaching-content {
   min-width: 0;
 }

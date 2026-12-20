@@ -5,7 +5,7 @@ import { sitePath } from "../site-paths";
 
 export const metadata: Metadata = {
   title: "研究成果 / Publications | 陈昶文",
-  description: "陈昶文的研究成果与论文导读。 Publications and extended abstracts by Changwen Chen.",
+  description: "陈昶文的研究成果与论文摘要。 Publications and extended abstracts by Changwen Chen.",
   alternates: { canonical: "/publications/" },
 };
 
@@ -17,18 +17,18 @@ export default function Page() {
             <li key={entry.title}>
               <span className="publication-year">{entry.year}</span>
               <div className="publication-copy">
-                <p>{entry.authors}</p>
+                <span className="publication-authors">{entry.authors}.</span>{" "}
                 <h3 lang={/^[a-z]/i.test(entry.title) ? "en" : "zh-CN"}>
-                  <a href={entry.href}>{entry.title}</a>
+                  {entry.title}{/[。！？.!?]$/.test(entry.title) ? "" : "."}
                 </h3>
-                <span>{entry.venue}</span>
+                {" "}<span className="publication-venue">{entry.venue}.</span>
                 {"path" in entry && (
                   <>
                     <a className="publication-link" lang="zh-CN" href={sitePath(entry.path)}>
-                      深度导读 / Extended Abstract
+                      摘要
                     </a>
                     <a className="publication-link" lang="en" href={sitePath(entry.path) + "#english"}>
-                      Extended Abstract / 深度导读
+                      Abstract
                     </a>
                   </>
                 )}
