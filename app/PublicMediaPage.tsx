@@ -27,7 +27,7 @@ const copy = {
 
 const navItems = [
   { id: "about", zh: "简介", en: "About", href: sitePath("/#about") },
-  { id: "work", zh: "研究成果", en: "Publications", href: sitePath("/#publications") },
+  { id: "work", zh: "研究成果", en: "Publications", href: sitePath("/publications/") },
   { id: "media", zh: "公共媒体", en: "Public Work", href: sitePath("/media/") },
 ] as const;
 

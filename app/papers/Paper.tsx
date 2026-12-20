@@ -90,7 +90,7 @@ export default function PaperPage({ paper, english, chinese, bibtex }: {
   chinese: ReactNode;
   bibtex: string;
 }) {
-  const publications = sitePath("/#publications");
+  const publications = sitePath("/publications/");
   return (
     <div className="site-shell paper-page">
       <JsonLd data={articleData(paper)} />

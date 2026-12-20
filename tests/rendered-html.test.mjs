@@ -32,6 +32,16 @@ test("server-renders the academic homepage", async () => {
   assert.match(html, /清华大学新闻与传播学院助理教授/);
   assert.match(html, /个人研究自述/);
   assert.match(html, /href="\/media\/"/);
+  assert.match(html, /href="\/publications\/"/);
+  assert.doesNotMatch(html, /<section[^>]+id="publications"/);
+});
+
+test("server-renders the publications page", async () => {
+  const response = await render("/publications");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Parasitic activism: Grassroots electronics repair/);
+  assert.match(html, /href="\/papers\/business-of-involution"/);
 });
 
 test("server-renders the public media page", async () => {

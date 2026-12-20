@@ -10,20 +10,25 @@ test("exports the required GitHub Pages files", async () => {
   await Promise.all([
     access(new URL("index.html", outputRoot)),
     access(new URL("media/index.html", outputRoot)),
+    access(new URL("publications/index.html", outputRoot)),
     access(new URL(".nojekyll", outputRoot)),
   ]);
 });
 
 test("keeps internal navigation inside a project repository path", async () => {
-  const [home, media] = await Promise.all([
+  const [home, media, publications] = await Promise.all([
     readFile(new URL("index.html", outputRoot), "utf8"),
     readFile(new URL("media/index.html", outputRoot), "utf8"),
+    readFile(new URL("publications/index.html", outputRoot), "utf8"),
   ]);
 
   assert.match(home, new RegExp(`href="${basePath}/media/"`));
   assert.match(home, new RegExp(`(?:href|src)="${basePath}/_next/`));
   assert.match(media, new RegExp(`href="${basePath}/#about"`));
   assert.match(media, /AI Isn’t Always Helping Chinese Office Workers Either/);
+  assert.ok(home.includes(`href="${basePath}/publications/"`));
+  assert.ok(media.includes(`href="${basePath}/publications/"`));
+  assert.ok(publications.includes(`href="${basePath}/media/"`));
 });
 
 // Ignore hydration data: a match in a script is not proof of visible content.
@@ -61,14 +66,17 @@ test("exposes the profile, publication links and crawler entry points", async ()
   assert.equal(data["@type"], "Person");
   assert.equal(data.name, "Changwen Chen");
   assert.ok(data.sameAs.includes("https://orcid.org/0000-0002-5881-7844"));
-  const list = body.match(/<section[^>]+id="publications"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.doesNotMatch(body, /<section[^>]+id="publications"/);
+  const publicationPage = await readFile(new URL("publications/index.html", outputRoot), "utf8");
+  const visiblePage = publicationPage.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const list = visiblePage.match(/<section[^>]+id="publications"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(list);
   assert.ok((list.match(/<h3[^>]*><a href=/g) ?? []).length >= 10);
   const robots = await readFile(new URL("robots.txt", outputRoot), "utf8");
   assert.match(robots, /User-agent: \*\s+Allow: \/\s/);
   assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
   const sitemap = await readFile(new URL("sitemap.xml", outputRoot), "utf8");
-  for (const path of ["/", "/media/", ...papers.map(p => `/papers/${p.slug}/`)]) {
+  for (const path of ["/", "/media/", "/publications/", ...papers.map(p => `/papers/${p.slug}/`)]) {
     assert.ok(sitemap.includes(`<loc>${origin}${path}</loc>`));
   }
   for (const paper of papers) {
@@ -94,7 +102,7 @@ for (const paper of papers) {
     citation("doi", paper.doi);
     citation("online_date", paper.online);
     citation("publication_date", paper.year);
-    assert.ok(body.includes(`href="${basePath}/#publications"`));
+    assert.ok(body.includes(`href="${basePath}/publications/"`));
     assert.ok(body.includes(`href="https://doi.org/${paper.doi}"`));
     assert.ok(body.includes(`<span lang="en">${data.name}</span>`));
     assert.ok(body.includes(data.alternateName));
